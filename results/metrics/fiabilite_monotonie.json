@@ -1,0 +1,282 @@
+[
+  {
+    "variable":"Qualit\u00e9 du Wi-Fi \u00e0 bord",
+    "part":0.1475,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Ad\u00e9quation des horaires de d\u00e9part et d'arriv\u00e9e",
+    "part":0.0455,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Facilit\u00e9 de r\u00e9servation en ligne",
+    "part":0.0345,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Emplacement de la porte d'embarquement",
+    "part":0.105,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Restauration et boissons",
+    "part":0.0105,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Embarquement en ligne",
+    "part":0.1775,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Confort du si\u00e8ge",
+    "part":0.1015,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Divertissement \u00e0 bord",
+    "part":0.0355,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Service \u00e0 bord",
+    "part":0.029,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Espace pour les jambes",
+    "part":0.035,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Gestion des bagages",
+    "part":0.1535,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Service d'enregistrement",
+    "part":0.0115,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Service pendant le vol",
+    "part":0.137,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Propret\u00e9",
+    "part":0.012,
+    "modele":"actuel"
+  },
+  {
+    "variable":"Qualit\u00e9 du Wi-Fi \u00e0 bord",
+    "part":0.154,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Ad\u00e9quation des horaires de d\u00e9part et d'arriv\u00e9e",
+    "part":0.0465,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Facilit\u00e9 de r\u00e9servation en ligne",
+    "part":0.0245,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Emplacement de la porte d'embarquement",
+    "part":0.113,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Restauration et boissons",
+    "part":0.011,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Embarquement en ligne",
+    "part":0.174,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Confort du si\u00e8ge",
+    "part":0.0815,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Divertissement \u00e0 bord",
+    "part":0.043,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Service \u00e0 bord",
+    "part":0.0205,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Espace pour les jambes",
+    "part":0.025,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Gestion des bagages",
+    "part":0.1655,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Service d'enregistrement",
+    "part":0.015,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Service pendant le vol",
+    "part":0.1405,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Propret\u00e9",
+    "part":0.0035,
+    "modele":"interactions"
+  },
+  {
+    "variable":"Qualit\u00e9 du Wi-Fi \u00e0 bord",
+    "part":0.133,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Ad\u00e9quation des horaires de d\u00e9part et d'arriv\u00e9e",
+    "part":0.0825,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Facilit\u00e9 de r\u00e9servation en ligne",
+    "part":0.027,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Emplacement de la porte d'embarquement",
+    "part":0.1205,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Restauration et boissons",
+    "part":0.0075,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Embarquement en ligne",
+    "part":0.2015,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Confort du si\u00e8ge",
+    "part":0.1045,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Divertissement \u00e0 bord",
+    "part":0.0505,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Service \u00e0 bord",
+    "part":0.027,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Espace pour les jambes",
+    "part":0.032,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Gestion des bagages",
+    "part":0.1535,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Service d'enregistrement",
+    "part":0.019,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Service pendant le vol",
+    "part":0.146,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Propret\u00e9",
+    "part":0.0135,
+    "modele":"sans_artefact"
+  },
+  {
+    "variable":"Qualit\u00e9 du Wi-Fi \u00e0 bord",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Ad\u00e9quation des horaires de d\u00e9part et d'arriv\u00e9e",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Facilit\u00e9 de r\u00e9servation en ligne",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Emplacement de la porte d'embarquement",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Restauration et boissons",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Embarquement en ligne",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Confort du si\u00e8ge",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Divertissement \u00e0 bord",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Service \u00e0 bord",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Espace pour les jambes",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Gestion des bagages",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Service d'enregistrement",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Service pendant le vol",
+    "part":0.0,
+    "modele":"monotone"
+  },
+  {
+    "variable":"Propret\u00e9",
+    "part":0.0,
+    "modele":"monotone"
+  }
+]

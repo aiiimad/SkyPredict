@@ -47,7 +47,7 @@ python -m pip install playwright==1.66.1
 python tests/demarrage.py
 ```
 
-La seconde vérification nécessite Microsoft Edge et le port 5000 libre. Elle démarre le serveur, contrôle trois largeurs d’écran et arrête le serveur. Pour la suite complète, installer aussi les deux CSV décrits ci-dessous et lancer `python -m pytest`.
+La seconde vérification nécessite Microsoft Edge ou Google Chrome et le port 5000 libre. Elle démarre le serveur, contrôle trois largeurs d’écran et arrête le serveur. Pour la suite complète, installer aussi les deux CSV décrits ci-dessous et lancer `python -m pytest`.
 
 ## Données et entraînement facultatif
 
@@ -59,6 +59,21 @@ python carnets.py
 ```
 
 Le mode rapide teste deux configurations par finaliste. Le mode `--full` en teste huit. Ces opérations remplacent les artefacts locaux. Elles sont nécessaires pour reconstruire les résultats intermédiaires depuis un clone. Les carnets livrés se lisent directement sans réexécution. Les commentaires décrivent l’expérience rapide et devront être révisés pour une autre expérience.
+
+### Expériences de fiabilité
+
+```bash
+python -m src.fiabilite
+```
+
+Cette commande nécessite les CSV originaux. Elle compare cinq modèles sur la validation, sans lire le test ni remplacer le modèle livré : le modèle actuel, une version avec cinq interactions, une version sans l’artefact du Wi-Fi à zéro, une version monotone selon les notes et un modèle « avant vol » limité à six informations connues au départ. Elle mesure aussi le rappel, les faux positifs et l’étalonnage par groupe. Les résultats vont dans `results/metrics/fiabilite*.csv`.
+
+```bash
+python -m src.rapide
+python -m src.rapide gain
+```
+
+La première commande compare LightGBM, HistGradientBoosting et CatBoost (facultatif, `pip install catboost`), avec et sans interactions. La seconde mesure le gain sur 20 plis et sur la validation. Les résultats vont dans `results/metrics/rapide*.csv`.
 
 ## Résultats
 

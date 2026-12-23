@@ -57,11 +57,33 @@ def engineer(x):
     return z
 
 
+# Chaque interaction et les questions du formulaire dont elle provient.
+INTERACTIONS = dict(profil=['type_of_travel','customer_type','class'],
+                    wifi_embarquement=['inflight_wifi_service','online_boarding'],
+                    wifi_motif=['inflight_wifi_service','type_of_travel'],
+                    minimum_numerique=['inflight_wifi_service','online_boarding'],
+                    retard_ajoute=[DEP,ARR])
+
+
+def interactions(x):
+    """Ajoute cinq interactions calculées ligne par ligne, donc sans fuite entre plis."""
+    z = x.copy()
+    wifi,bord = x['inflight_wifi_service'],x['online_boarding']
+    personnel = x['type_of_travel'].eq('Personal Travel').astype(int)
+    z['profil'] = 6*personnel+3*x['customer_type'].eq('disloyal Customer').astype(int)+x['class'].map({'Business':0,'Eco':1,'Eco Plus':2}).astype(float)
+    z['wifi_embarquement'] = 6*wifi+bord
+    z['wifi_motif'] = wifi+6*personnel
+    z['minimum_numerique'] = np.minimum(wifi,bord)
+    z['retard_ajoute'] = x[ARR]-x[DEP]
+    return z
+
+
 def pipeline(model,extra=False,scale=False):
     numeric = make_pipeline(SimpleImputer(strategy='median'),StandardScaler() if scale else 'passthrough')
     category = make_pipeline(SimpleImputer(strategy='most_frequent'),OneHotEncoder(handle_unknown='ignore',sparse_output=False))
     prep = ColumnTransformer([('category',category,CAT)],remainder=numeric,verbose_feature_names_out=False)
-    return make_pipeline(FunctionTransformer(engineer if extra else None),prep,model)
+    ajout = extra if callable(extra) else engineer if extra else None
+    return make_pipeline(FunctionTransformer(ajout),prep,model)
 
 
 def save(name,frame):

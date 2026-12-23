@@ -1,0 +1,57 @@
+variable,part,modele
+Qualité du Wi-Fi à bord,0.1475,actuel
+Adéquation des horaires de départ et d'arrivée,0.0455,actuel
+Facilité de réservation en ligne,0.0345,actuel
+Emplacement de la porte d'embarquement,0.105,actuel
+Restauration et boissons,0.0105,actuel
+Embarquement en ligne,0.1775,actuel
+Confort du siège,0.1015,actuel
+Divertissement à bord,0.0355,actuel
+Service à bord,0.029,actuel
+Espace pour les jambes,0.035,actuel
+Gestion des bagages,0.1535,actuel
+Service d'enregistrement,0.0115,actuel
+Service pendant le vol,0.137,actuel
+Propreté,0.012,actuel
+Qualité du Wi-Fi à bord,0.154,interactions
+Adéquation des horaires de départ et d'arrivée,0.0465,interactions
+Facilité de réservation en ligne,0.0245,interactions
+Emplacement de la porte d'embarquement,0.113,interactions
+Restauration et boissons,0.011,interactions
+Embarquement en ligne,0.174,interactions
+Confort du siège,0.0815,interactions
+Divertissement à bord,0.043,interactions
+Service à bord,0.0205,interactions
+Espace pour les jambes,0.025,interactions
+Gestion des bagages,0.1655,interactions
+Service d'enregistrement,0.015,interactions
+Service pendant le vol,0.1405,interactions
+Propreté,0.0035,interactions
+Qualité du Wi-Fi à bord,0.133,sans_artefact
+Adéquation des horaires de départ et d'arrivée,0.0825,sans_artefact
+Facilité de réservation en ligne,0.027,sans_artefact
+Emplacement de la porte d'embarquement,0.1205,sans_artefact
+Restauration et boissons,0.0075,sans_artefact
+Embarquement en ligne,0.2015,sans_artefact
+Confort du siège,0.1045,sans_artefact
+Divertissement à bord,0.0505,sans_artefact
+Service à bord,0.027,sans_artefact
+Espace pour les jambes,0.032,sans_artefact
+Gestion des bagages,0.1535,sans_artefact
+Service d'enregistrement,0.019,sans_artefact
+Service pendant le vol,0.146,sans_artefact
+Propreté,0.0135,sans_artefact
+Qualité du Wi-Fi à bord,0.0,monotone
+Adéquation des horaires de départ et d'arrivée,0.0,monotone
+Facilité de réservation en ligne,0.0,monotone
+Emplacement de la porte d'embarquement,0.0,monotone
+Restauration et boissons,0.0,monotone
+Embarquement en ligne,0.0,monotone
+Confort du siège,0.0,monotone
+Divertissement à bord,0.0,monotone
+Service à bord,0.0,monotone
+Espace pour les jambes,0.0,monotone
+Gestion des bagages,0.0,monotone
+Service d'enregistrement,0.0,monotone
+Service pendant le vol,0.0,monotone
+Propreté,0.0,monotone

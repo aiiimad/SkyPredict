@@ -1,8 +1,11 @@
 """Interface locale de prédiction après vol."""
 import math
 from flask import Flask, jsonify, render_template, request
-from src.predict import model, metadata, predict
+from src.predict import model, metadata, predict, facteurs
 from src.traductions import CAT, NUM, RATING, COLS, CLASSES, fr, table
+
+ALERTE_WIFI = ("Le Wi-Fi est noté 0 (non applicable). Dans les données d’apprentissage, 99,7 % de ces passagers "
+               "sont satisfaits. Le résultat peut refléter cette particularité plutôt que la qualité du voyage.")
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16384
@@ -37,7 +40,10 @@ def taille(_):
 
 @app.post('/predict')
 def prediction():
-    x = request.get_json(silent=True)
+    try:
+        x = request.get_json(silent=True)
+    except RecursionError:  # JSON trop imbriqué
+        x = None
     if not isinstance(x, dict) or set(x) != set(COLS):
         return jsonify(erreur='Renseignez les 22 champs du formulaire sans ajouter de colonne.'), 400
     for c in CAT:
@@ -54,7 +60,9 @@ def prediction():
         if not math.isfinite(p) or not 0 <= p <= 1:
             raise ValueError()
         return jsonify(classe=classe, resultat='Passager ' + CLASSES[classe].lower(),
-                       satisfaction=p, neutralite_ou_insatisfaction=1-p)
+                       satisfaction=p, neutralite_ou_insatisfaction=1-p,
+                       facteurs=facteurs(pipeline, ligne[COLS]),
+                       alerte=ALERTE_WIFI if x['inflight_wifi_service'] == 0 else None)
     except Exception:
         app.logger.exception('Échec de la prédiction')
         return jsonify(erreur='Prédiction indisponible. Vérifiez le modèle local.'), 500

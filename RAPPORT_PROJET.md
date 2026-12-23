@@ -104,6 +104,34 @@ La référence sous-apprend. La forêt atteint 99,998 % d’exactitude en entra�
 ![Courbes ROC](results/figures/evaluation/roc.png)
 ![Apprentissage](results/figures/evaluation/apprentissage.png)
 
+### Expériences complémentaires de fiabilité
+
+Après l’évaluation finale, nous avons comparé trois variantes au modèle retenu, sur la validation uniquement. Elles n’ont pas servi à modifier le modèle livré.
+
+| Variante | F1 macro | F1 macro sans Wi-Fi à 0 | F1 macro moyen sur 3 plis | AUC |
+|---|---:|---:|---:|---:|
+| Modèle retenu | 0,96472 | 0,96313 | 0,96244 | 0,99560 |
+| Sans l’effet du Wi-Fi à 0 | 0,94786 | 0,96303 | 0,94494 | 0,98904 |
+| Monotone selon les notes, sans l’effet du Wi-Fi à 0 | 0,93083 | 0,94712 | 0,92777 | 0,98283 |
+| Avant vol, six informations | 0,79563 | 0,80073 | 0,79519 | 0,86420 |
+
+- **Wi-Fi à 0.** Dans l’entraînement, 99,74 % des 3 103 passagers concernés sont satisfaits. Écarter ce signal ne change pas de façon détectable les prédictions des autres passagers : l’intervalle à 95 % de l’écart de F1 macro va de −0,0010 à 0,0008. Nous conservons donc le signal et l’application avertit l’utilisateur lorsque le Wi-Fi vaut 0.
+- **Monotonie.** Sur 2 000 passagers de validation, gagner un point pour l’embarquement en ligne fait parfois baisser la probabilité de plus de 5 points chez 17,8 % d’entre eux. Imposer la monotonie supprime ces baisses mais coûte entre 0,0137 et 0,0185 de F1 macro hors Wi-Fi à 0.
+- **Avant vol.** Avec le sexe, la fidélité, le motif, la classe, l’âge et la distance, le modèle dépasse la règle « classe affaires et voyage professionnel » (F1 macro de 0,76787). Il n’identifie toutefois aucun satisfait parmi les voyages personnels.
+
+### Interactions et modèles rapides
+
+Nous avons ajouté cinq interactions calculées ligne par ligne : le profil (motif, fidélité et classe), le Wi-Fi croisé avec l’embarquement en ligne, le Wi-Fi croisé avec le motif, la plus faible de ces deux notes numériques et le retard ajouté pendant le vol. Quatre répétitions de cinq plis sur les données d’ajustement donnent 20 comparaisons appariées avec le modèle retenu.
+
+| Modèle | F1 macro moyen | Gain moyen | Plis gagnés | F1 macro de validation |
+|---|---:|---:|---:|---:|
+| LightGBM retenu | 0,96291 | | | 0,96472 |
+| LightGBM et interactions | 0,96368 | +0,00078 | 17 sur 20 | 0,96463 |
+| HistGradientBoosting et interactions | 0,96430 | +0,00140 | 20 sur 20 | 0,96516 |
+| Moyenne des deux, avec interactions | 0,96447 | +0,00156 | 20 sur 20 | 0,96545 |
+
+La moyenne des deux modèles apporte un gain régulier mais faible, d’environ 0,16 point. Sur la validation, l’intervalle à 95 % de l’écart contient zéro (−0,0002 à 0,0020). CatBoost, en trois plis, obtient 0,96154 sans interactions et 0,96169 avec elles, avec un ajustement plus long. Nous gardons LightGBM seul dans l’application : il s’ajuste et prédit plus vite, et ses contributions TreeSHAP expliquent chaque résultat.
+
 ## 15. Interprétabilité du modèle
 
 Sur 3 000 réponses de validation, trois permutations par variable réduisent en moyenne le F1 macro de 0,171 pour le motif, 0,146 pour le Wi-Fi et 0,080 pour la fidélité. Parmi les services suivent l’embarquement en ligne et les bagages. TreeSHAP natif décompose les scores de 500 profils. Nous vérifions numériquement que la sigmoïde de la somme des contributions et de la référence restitue la probabilité. Une contribution dépend des autres caractéristiques.
@@ -113,11 +141,24 @@ Sur 3 000 réponses de validation, trois permutations par variable réduisent en
 
 ## 16. Déploiement de l’application
 
-Flask charge le pipeline joblib et utilise les métadonnées pour vérifier les saisies. Le formulaire HTML envoie les 22 entrées en JSON avec Fetch. La page affiche les deux probabilités et un indicateur SVG. Les analyses restent dans les carnets. Le profil incertain donne 49,84 % puis 99,99 % lorsque toutes les notes sont portées à 5. Ce profil d’entraînement illustre une simulation, sans valeur de preuve indépendante.
+Flask charge le pipeline joblib et utilise les métadonnées pour vérifier les saisies. Le formulaire HTML envoie les 22 entrées en JSON avec Fetch. La page affiche les deux probabilités, un indicateur SVG et les cinq variables dont la contribution TreeSHAP est la plus forte. Un avertissement apparaît lorsque le Wi-Fi vaut 0. Les analyses restent dans les carnets. Le profil incertain donne 49,84 % puis 99,99 % lorsque toutes les notes sont portées à 5. Ce profil d’entraînement illustre une simulation, sans valeur de preuve indépendante.
 
 ## 17. Limites et perspectives
 
 L’exactitude atteint 96,39 % chez les femmes et 96,59 % chez les hommes, 95,76 % entre 19 et 30 ans et 97,18 % entre 46 et 60 ans. Elle descend à 94,08 % chez les clients non fidèles. Les 467 faux négatifs en économie méritent un examen des taux d’erreur conditionnels. Ces constats ne prouvent ni équité ni discrimination. Nous proposons une validation externe et temporelle, un contrôle de l’étalonnage par groupe et une étude sans attributs sensibles.
+
+L’exactitude masque des écarts de rappel. Sur la validation, le modèle retenu reconnaît les satisfaits dans les proportions suivantes, avec un intervalle de Wilson à 95 %.
+
+| Groupe | Satisfaits | Rappel | Intervalle à 95 % |
+|---|---:|---:|---:|
+| Voyage professionnel | 8 398 | 97,3 % | 96,9 à 97,6 % |
+| Voyage personnel | 607 | 61,0 % | 57,0 à 64,8 % |
+| Classe affaires | 6 919 | 98,8 % | 98,5 à 99,0 % |
+| Classe économique | 1 700 | 80,1 % | 78,2 à 81,9 % |
+| 18 ans ou moins | 302 | 80,8 % | 76,0 à 84,8 % |
+| Client non fidèle | 895 | 88,2 % | 85,9 à 90,1 % |
+
+Le principal défaut concerne les voyages personnels, où environ 39 % des satisfaits sont manqués. Un seuil propre à ce groupe, choisi par validation croisée sur l’ajustement (0,70), porte le F1 macro global de 0,9647 à 0,9653 mais abaisse ce rappel à 59,8 %. Un seuil plus bas augmenterait le rappel, au prix de faux positifs supplémentaires et d’un F1 macro plus faible. Nous gardons le seuil unique de 0,5.
 
 ## 18. Conclusion générale
 
