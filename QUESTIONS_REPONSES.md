@@ -154,8 +154,28 @@ Le modèle recalcule une probabilité conditionnelle après modification des ent
 
 ## 39. Comment examiner les biais ?
 
-Nous regardons les erreurs selon le sexe, l’âge, la classe et la fidélité. Il faudrait aussi comparer les rappels et faux positifs conditionnels avec des intervalles d’incertitude.
+Nous comparons le rappel, les faux positifs et l’étalonnage selon le sexe, l’âge, la classe, la fidélité et le motif, avec des intervalles de Wilson à 95 %. Le rappel des satisfaits est de 97,3 % en voyage professionnel et de 61,0 % en voyage personnel. Ces écarts décrivent les erreurs du modèle sans prouver une discrimination.
 
 ## 40. Quelle serait la prochaine étape ?
 
 Tester sur une autre compagnie et une période récente, vérifier l’étalonnage, puis définir les coûts des deux types d’erreurs avec les utilisateurs.
+
+## 41. Quel est le principal point faible du modèle ?
+
+Les voyages personnels. Seuls 10 % environ de ces passagers sont satisfaits et le modèle en manque 39 %. L’exactitude globale de 96,5 % masque ce défaut. Le seuil spécifique qui maximise le F1 macro n’améliore pas ce rappel. Un seuil plus bas en retrouverait davantage, au prix de faux positifs supplémentaires.
+
+## 42. Pourquoi un Wi-Fi à 0 donne-t-il presque toujours « satisfait » ?
+
+Dans l’entraînement, 99,74 % de ces passagers sont satisfaits. Le modèle apprend cette régularité, dont nous ignorons l’origine. La retirer ne change pas de façon détectable les autres prédictions. Nous la conservons et l’application affiche un avertissement.
+
+## 43. Une meilleure note peut-elle faire baisser la probabilité ?
+
+Oui, pour certains passagers, car le modèle n’impose aucun sens aux notes. Une version monotone supprime ces baisses mais perd entre 0,0137 et 0,0185 de F1 macro hors Wi-Fi à 0. Nous avons privilégié la performance.
+
+## 44. Avez-vous essayé de prédire avant le vol ?
+
+Oui, avec six informations connues au départ. Le F1 macro de validation atteint 0,796, contre 0,768 pour une règle simple. Le modèle ne reconnaît aucun satisfait en voyage personnel. Nous ne l’avons pas intégré à l’application.
+
+## 45. Avez-vous cherché un modèle plus performant ?
+
+Oui. Nous avons testé cinq interactions, HistGradientBoosting, CatBoost et une moyenne de LightGBM et HistGradientBoosting. Cette moyenne gagne sur 20 plis sur 20, mais de 0,16 point seulement. LightGBM seul reste plus rapide et plus simple à expliquer. Les scores proches de toutes ces méthodes suggèrent que nous approchons de la limite de ces données.

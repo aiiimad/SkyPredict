@@ -1,4 +1,4 @@
-"""Essai réel du serveur Flask et du parcours complet dans Edge."""
+"""Essai réel du serveur Flask et du parcours complet dans Edge ou Chrome."""
 import subprocess
 import sys
 import time
@@ -42,6 +42,70 @@ def verifier(page, largeur, exemple):
     print(largeur,rep['resultat'],rep['satisfaction'],flush=True)
 
 
+def historique(page):
+    """Le bouton Retour du navigateur parcourt les étapes sans perdre la saisie."""
+    titre = lambda: page.inner_text('section:not([hidden]) h2')
+    page.goto(url)
+    page.click('[data-profile="2"]')
+    age = page.input_value('[name=age]')
+    page.click('button.primary')
+    page.go_back()
+    page.wait_for_selector('.notes',state='hidden')
+    assert page.url.startswith(url) and page.input_value('[name=age]')==age
+    page.go_forward()
+    page.wait_for_selector('.notes')
+    page.check('[name=inflight_wifi_service][value="0"]')
+    page.click('#send')
+    page.wait_for_selector('#warning')
+    page.go_back()
+    page.wait_for_selector('.notes')
+    page.go_forward()
+    page.wait_for_selector('#result')
+    page.go_back()
+    page.check('[name=inflight_wifi_service][value="4"]')
+    page.go_forward()
+    page.wait_for_timeout(200)
+    assert titre()=='Évaluation des services'  # résultat périmé, jamais réaffiché
+    page.click('#back')
+    page.wait_for_selector('.notes',state='hidden',timeout=1500)
+    page.click('button.primary')
+    page.click('#send')
+    page.wait_for_selector('#result')
+    assert not page.is_visible('#warning')
+    page.click('[type=reset]')
+    page.go_back()
+    page.wait_for_timeout(200)
+    assert titre().startswith('Informations')
+
+
+def attente(page):
+    """Indicateur pendant l'envoi, et retour arrière qui annule la requête."""
+    page.goto(url)
+    page.click('[data-profile="0"]')
+    page.click('button.primary')
+    requetes = []
+    page.route('**/predict',requetes.append)
+    page.click('#send')
+    page.wait_for_selector('form[aria-busy=true]')
+    assert page.is_visible('#send img')
+    page.go_back()
+    page.wait_for_selector('form:not([aria-busy])')
+    page.unroute('**/predict')
+    assert page.input_value('[name=age]') and not page.inner_text('main').count('Impossible')
+    page.click('button.primary')
+    page.click('#send')
+    page.wait_for_selector('#result')
+
+
+def ouvrir(outil):
+    for canal in ['msedge','chrome']:
+        try:
+            return outil.chromium.launch(channel=canal,headless=True)
+        except Exception:
+            print(canal,'introuvable',flush=True)
+    raise RuntimeError('Installez Microsoft Edge ou Google Chrome')
+
+
 if __name__=='__main__':
     p = subprocess.Popen([sys.executable,'app.py'],cwd=root)
     try:
@@ -57,10 +121,13 @@ if __name__=='__main__':
         else:
             raise RuntimeError('Serveur inaccessible')
         with sync_playwright() as outil:
-            navigateur = outil.chromium.launch(channel='msedge',headless=True)
+            navigateur = ouvrir(outil)
             page = navigateur.new_page()
             for i,w in enumerate([1440,820,375]):
                 verifier(page,w,i)
+            historique(page)
+            attente(page)
+            print('Retour, avertissement et attente vérifiés',flush=True)
             navigateur.close()
     finally:
         if p.poll() is None:

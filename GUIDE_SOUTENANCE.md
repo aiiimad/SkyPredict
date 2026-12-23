@@ -96,11 +96,11 @@ Visuel recommandé — Formulaire Flask en direct
 
 ## 12. Conclusion et perspectives · 9:30–10:00
 
-Afficher « Validité externe, équité et prochaine étude ». Retenir **94,08 % chez les non-fidèles**.
+Afficher « Validité externe, équité et prochaine étude ». Retenir **61 % de rappel en voyage personnel**.
 
-Visuel recommandé — Tableau des groupes du carnet 05
+Visuel recommandé — Tableau des rappels, section 17 du rapport
 
-> Pour conclure, les réponses détaillées permettent de retrouver assez précisément l’avis global dans cette enquête. Les performances sont plus faibles chez les clients non fidèles. Nous aimerions vérifier ces différences sur une autre compagnie et sur des vols plus récents. Merci de votre attention. Nous sommes prêts à répondre à vos questions.
+> Pour conclure, les réponses détaillées permettent de retrouver assez précisément l’avis global dans cette enquête. Mais la moyenne cache un point faible. Sur la validation, le modèle reconnaît 97 % des satisfaits en voyage professionnel, contre 61 % en voyage personnel. Nous aimerions vérifier cet écart sur une autre compagnie et des vols récents. Merci de votre attention. Nous sommes prêts à répondre à vos questions.
 
 ## Si le professeur demande la chronologie
 

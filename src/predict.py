@@ -41,3 +41,14 @@ def contributions(pipe,x):
         values = clf.get_booster().predict(DMatrix(a),pred_contribs=True)
     return pd.DataFrame(values[:,:-1],columns=pipe[1].get_feature_names_out()),values[:,-1],a
 
+
+def facteurs(pipe,x,n=5):
+    """Variables qui pèsent le plus sur une prédiction, une ligne par question du formulaire."""
+    s = contributions(pipe,x)[0].iloc[0]
+    # L'effet d'une interaction est partagé à parts égales entre ses questions d'origine.
+    for k,sources in INTERACTIONS.items():
+        if k in s:
+            s = pd.concat([s.drop(k),pd.Series(s[k]/len(sources),index=sources)])
+    s = s.groupby(lambda k: next((c for c in CAT if k.startswith(c+'_')),k)).sum()
+    return [dict(variable=fr(c),valeur=str(fr(x[c].iloc[0])) if c in CAT else f'{x[c].iloc[0]:g}',effet=float(s[c]))
+            for c in s.abs().nlargest(n).index]

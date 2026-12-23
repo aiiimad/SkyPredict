@@ -36,8 +36,20 @@ def test_erreurs(client,modification):
     assert r.status_code==400 and r.json['erreur']
 
 
+def test_facteurs(client):
+    r = client.post('/predict',json=profils[2]).json
+    effets = [abs(f['effet']) for f in r['facteurs']]
+    assert len(effets)==5 and effets==sorted(effets,reverse=True)
+    assert len({f['variable'] for f in r['facteurs']})==5
+    assert r['alerte'] is None
+    zero = client.post('/predict',json=profils[2]|{'inflight_wifi_service':0}).json
+    assert 'Wi-Fi' in zero['alerte'] and zero['facteurs'][0]['variable'].endswith('Wi-Fi à bord')
+
+
 def test_contenu(client):
     for d in [{},[],{'age':25}]:
         assert client.post('/predict',json=d).status_code==400
     assert client.post('/predict',data='invalide').status_code==400
+    r = client.post('/predict',data='['*16000,content_type='application/json')
+    assert r.status_code==400 and r.json['erreur']
     assert client.post('/predict',json=profils[2]|{'inflight_wifi_service':0}).status_code==200

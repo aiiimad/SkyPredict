@@ -7,8 +7,12 @@ const examples = JSON.parse($("#profiles").textContent);
 const error = $("[role=alert]");
 const percent = n => n.toLocaleString("fr-FR",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2});
 let step = 0;
+let fresh = false;
+let pending = null;
+history.replaceState({step},"");
 
-function show(index) {
+function show(index,record = true) {
+  if (record && index !== step) history.pushState({step:index},"");
   step = index;
   error.textContent = "";
   sections.forEach((section,i) => {
@@ -31,13 +35,23 @@ document.querySelectorAll("[data-profile]").forEach(button => {
       form.elements.namedItem(key).value = String(value);
     }
     highlight(button);
+    fresh = false;
     error.textContent = "";
   };
 });
-form.oninput = () => { highlight(null); error.textContent = ""; };
+form.oninput = () => { highlight(null); fresh = false; error.textContent = ""; };
 $("#back").onclick = () => show(0);
 $("#edit").onclick = () => show(0);
-form.onreset = () => { highlight(null); show(0); };
+form.onreset = () => { highlight(null); fresh = false; show(0); };
+
+const complete = section => [...section.querySelectorAll("input,select")].every(f => f.validity.valid);
+window.onpopstate = event => {
+  pending?.abort();
+  let target = event.state?.step ?? 0;
+  if (target === 2 && !fresh) target = 1;
+  if (target && !complete(sections[0])) target = 0;
+  show(target,false);
+};
 
 function valid(section) {
   for (const field of section.querySelectorAll("input,select")) {
@@ -54,6 +68,23 @@ function valid(section) {
   return true;
 }
 
+function factors(list) {
+  const max = Math.max(...list.map(f => Math.abs(f.effet)));
+  $("#factors").replaceChildren(...list.map(f => {
+    const row = document.createElement("div");
+    const name = document.createElement("dt");
+    const effect = document.createElement("dd");
+    const bar = document.createElement("span");
+    name.textContent = f.variable + " · " + f.valeur;
+    effect.textContent = f.effet > 0 ? "↑ augmente" : "↓ réduit";
+    row.className = f.effet > 0 ? "up" : "down";
+    bar.style.width = 100*Math.abs(f.effet)/max + "%";
+    bar.setAttribute("aria-hidden","true");
+    row.append(name,effect,bar);
+    return row;
+  }));
+}
+
 function result(data) {
   const p = data.satisfaction;
   $("#result").classList.toggle("negative",data.classe === 0);
@@ -63,6 +94,10 @@ function result(data) {
   $("#why").textContent = Math.abs(p-.5)<.05
     ? "La probabilité est proche du seuil de 50 %. La décision est incertaine."
     : "Le modèle estime que la satisfaction est " + (data.classe ? "plus" : "moins") + " probable que la neutralité ou l’insatisfaction.";
+  $("#warning").hidden = !data.alerte;
+  $("#warning").textContent = data.alerte || "";
+  factors(data.facteurs);
+  fresh = true;
   $("#arc").style.strokeDashoffset = 100;
   show(2);
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -78,22 +113,24 @@ form.onsubmit = async event => {
   for (const [key,value] of new FormData(form)) {
     fields[key] = form.elements.namedItem(key).tagName === "SELECT" || key === "gender" ? value : Number(value);
   }
+  const request = pending = new AbortController();
   form.inert = true;
   form.setAttribute("aria-busy","true");
   $("#send img").hidden = false;
   try {
     const response = await fetch("/predict",{
       method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(fields),signal:AbortSignal.timeout(15000)
+      body:JSON.stringify(fields),signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])
     });
     const data = await response.json();
     if (response.ok) result(data);
     else error.textContent = data.erreur;
   } catch {
-    error.textContent = "Impossible de joindre le serveur. Vérifiez la connexion locale puis réessayez.";
+    if (!request.signal.aborted) error.textContent = "Impossible de joindre le serveur. Vérifiez la connexion locale puis réessayez.";
   } finally {
     form.inert = false;
     form.removeAttribute("aria-busy");
+    pending = null;
     $("#send img").hidden = true;
     if (step === 2) $("#result h2").focus({preventScroll:true});
   }
