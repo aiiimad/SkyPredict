@@ -1,0 +1,90 @@
+[
+  {
+    "feature":"Motif du voyage",
+    "importance":0.1707790437
+  },
+  {
+    "feature":"Qualit\u00e9 du Wi-Fi \u00e0 bord",
+    "importance":0.1455904083
+  },
+  {
+    "feature":"Type de client",
+    "importance":0.0798689398
+  },
+  {
+    "feature":"Embarquement en ligne",
+    "importance":0.0299941317
+  },
+  {
+    "feature":"Gestion des bagages",
+    "importance":0.0271968862
+  },
+  {
+    "feature":"Confort du si\u00e8ge",
+    "importance":0.0227428639
+  },
+  {
+    "feature":"Service d'enregistrement",
+    "importance":0.0194548549
+  },
+  {
+    "feature":"Service pendant le vol",
+    "importance":0.0176438738
+  },
+  {
+    "feature":"Propret\u00e9",
+    "importance":0.0142087049
+  },
+  {
+    "feature":"Classe de voyage",
+    "importance":0.0079321281
+  },
+  {
+    "feature":"\u00c2ge",
+    "importance":0.0078425649
+  },
+  {
+    "feature":"Service \u00e0 bord",
+    "importance":0.0067626972
+  },
+  {
+    "feature":"Divertissement \u00e0 bord",
+    "importance":0.0022866206
+  },
+  {
+    "feature":"Distance du vol",
+    "importance":0.0021870867
+  },
+  {
+    "feature":"Facilit\u00e9 de r\u00e9servation en ligne",
+    "importance":0.0021351871
+  },
+  {
+    "feature":"Emplacement de la porte d'embarquement",
+    "importance":0.0018652726
+  },
+  {
+    "feature":"Ad\u00e9quation des horaires de d\u00e9part et d'arriv\u00e9e",
+    "importance":0.0015141673
+  },
+  {
+    "feature":"Espace pour les jambes",
+    "importance":0.0011530273
+  },
+  {
+    "feature":"Restauration et boissons",
+    "importance":0.0001411131
+  },
+  {
+    "feature":"Sexe",
+    "importance":-0.0003507139
+  },
+  {
+    "feature":"Retard \u00e0 l'arriv\u00e9e (minutes)",
+    "importance":-0.0004789462
+  },
+  {
+    "feature":"Retard au d\u00e9part (minutes)",
+    "importance":-0.0008079387
+  }
+]

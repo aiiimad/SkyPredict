@@ -1,0 +1,98 @@
+[
+  {
+    "feature":"Sexe",
+    "group":"Femme",
+    "count":13172,
+    "accuracy":0.9638627391,
+    "FP":148,
+    "FN":328
+  },
+  {
+    "feature":"Sexe",
+    "group":"Homme",
+    "count":12804,
+    "accuracy":0.9658700406,
+    "FP":134,
+    "FN":303
+  },
+  {
+    "feature":"\u00c2ge",
+    "group":"(0, 18]",
+    "count":2161,
+    "accuracy":0.9625173531,
+    "FP":10,
+    "FN":71
+  },
+  {
+    "feature":"\u00c2ge",
+    "group":"(18, 30]",
+    "count":5962,
+    "accuracy":0.9575645756,
+    "FP":101,
+    "FN":152
+  },
+  {
+    "feature":"\u00c2ge",
+    "group":"(30, 45]",
+    "count":8230,
+    "accuracy":0.9657351154,
+    "FP":84,
+    "FN":198
+  },
+  {
+    "feature":"\u00c2ge",
+    "group":"(45, 60]",
+    "count":7545,
+    "accuracy":0.9717693837,
+    "FP":71,
+    "FN":142
+  },
+  {
+    "feature":"\u00c2ge",
+    "group":"(60, 120]",
+    "count":2078,
+    "accuracy":0.9595765159,
+    "FP":16,
+    "FN":68
+  },
+  {
+    "feature":"Classe de voyage",
+    "group":"Classe affaires",
+    "count":12495,
+    "accuracy":0.9787915166,
+    "FP":152,
+    "FN":113
+  },
+  {
+    "feature":"Classe de voyage",
+    "group":"Classe \u00e9conomique",
+    "count":11564,
+    "accuracy":0.9498443445,
+    "FP":113,
+    "FN":467
+  },
+  {
+    "feature":"Classe de voyage",
+    "group":"Classe \u00e9conomique sup\u00e9rieure",
+    "count":1917,
+    "accuracy":0.9645279082,
+    "FP":17,
+    "FN":51
+  },
+  {
+    "feature":"Type de client",
+    "group":"Client fid\u00e8le",
+    "count":21177,
+    "accuracy":0.9702979648,
+    "FP":140,
+    "FN":489
+  },
+  {
+    "feature":"Type de client",
+    "group":"Client non fid\u00e8le",
+    "count":4799,
+    "accuracy":0.9408210044,
+    "FP":142,
+    "FN":142
+  }
+]

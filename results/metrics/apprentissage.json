@@ -1,0 +1,22 @@
+[
+  {
+    "Observations":3000,
+    "Entra\u00eenement":1.0,
+    "Validation":0.9440928741
+  },
+  {
+    "Observations":15000,
+    "Entra\u00eenement":0.9986472739,
+    "Validation":0.9554875101
+  },
+  {
+    "Observations":40000,
+    "Entra\u00eenement":0.9852983595,
+    "Validation":0.9628108263
+  },
+  {
+    "Observations":83123,
+    "Entra\u00eenement":0.9762345878,
+    "Validation":0.964720318
+  }
+]

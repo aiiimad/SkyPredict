@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyPredict · Satisfaction des passagers</title>
+<link rel="icon" href="/static/images/favicon.svg"><link rel="stylesheet" href="/static/css/style.css">
+<script defer src="/static/js/script.js"></script>
+</head>
+<body>
+<nav><img width="172" src="/static/images/logo.svg" alt="SkyPredict"><span><i></i> Modèle opérationnel</span></nav>
+<header>
+<svg class="sky" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g class="clouds" fill="white" opacity=".65"><path d="M-80 265Q-20 120 60 190Q105 90 193 183Q240 169 256 220Q320 192 370 290H-80Z"/><path d="M1060 305Q1100 180 1175 216Q1250 119 1310 175Q1360 51 1510 144V305Z"/></g>
+<path class="route" d="M-5 95 Q118 18 212 104C297 183 355 76 284 72S203 191 366 204M1050 189 Q1200 200 1310 73" fill="none" stroke="#69aaf4" stroke-width="2" stroke-dasharray="6 8"/>
+<g transform="translate(1310 73) rotate(46)"><path fill="#2563eb" d="M0 -38Q6 -35 5 -12L34 7V13L5 6 3 25 13 33V37L0 34 -13 37V33L-3 25 -5 6 -34 13V7L-5 -12Q-6 -35 0 -38"/></g>
+</svg>
+<h1>Anticipez la satisfaction<br> de vos <em>passagers</em></h1>
+<p>Une solution intelligente de prédiction basée sur l'apprentissage automatique.</p>
+</header>
+<main>
+<ol aria-label="Progression"><li aria-current="step">Passager et vol</li><li>Services</li><li>Résultat</li></ol>
+<form novalidate>
+<section>
+<div class="intro"><h2 tabindex="-1">Informations du passager et du vol</h2>
+<p>Renseignez le voyage effectué ou choisissez un exemple.</p></div>
+<div class="examples">Profils d’exemple
+{% for nom in ['Affaires','Économie','Cas incertain'] %}<button type="button" data-profile="{{ loop.index0 }}">{{ nom }}</button>{% endfor %}
+</div>
+<div class="grid">
+{% for c in champs %}
+{% if c=='gender' %}
+<fieldset><legend>{{ fr(c) }}</legend><div class="choices">
+{% for v in categories[c] %}<label><input required type="radio" name="{{ c }}" value="{{ v }}"><span>{{ fr(v) }}</span></label>{% endfor %}
+</div></fieldset>
+{% else %}
+<label>{{ fr(c) }}
+{% if c in categories %}
+<select required name="{{ c }}"><option value="">Sélectionner</option>{% for v in categories[c] %}<option value="{{ v }}">{{ fr(v) }}</option>{% endfor %}</select>
+{% else %}
+<input type="number" inputmode="numeric" required min="{{ bornes[c][0] }}" max="{{ bornes[c][1] }}" name="{{ c }}" placeholder="{{ {'age':'Ex. 35','flight_distance':'Ex. 1200'}.get(c,'0') }}">
+{% endif %}</label>
+{% endif %}
+{% endfor %}
+</div>
+<div class="actions"><small>Les huit champs sont obligatoires.</small><button class="primary">Continuer <b>→</b></button></div>
+</section>
+<section hidden>
+<h2 tabindex="-1">Évaluation des services</h2>
+<p>De 1 (très faible) à 5 (excellent). Pour le Wi-Fi, 0 signifie « non applicable ». Pour les autres services, utilisez 0 uniquement si cette valeur a été enregistrée.</p>
+<div class="grid notes">
+{% for c in services %}<fieldset><legend>{{ fr(c) }}</legend><div class="choices">
+{% for v in range(bornes[c][0],6) %}<label><input type="radio" required name="{{ c }}" value="{{ v }}"><span>{{ v }}</span></label>{% endfor %}
+</div></fieldset>{% endfor %}
+</div>
+<div class="actions"><button type="button" id="back">Retour</button><button class="primary" id="send"><img hidden width="23" alt="" src="/static/images/favicon.svg">Prédire la satisfaction</button></div>
+</section>
+<section hidden id="result" aria-live="polite">
+<h2 tabindex="-1"></h2>
+<div class="meter"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle id="arc" cx="60" cy="60" r="53" pathLength="100"/></svg><strong></strong></div>
+<h3>Probabilité estimée de satisfaction</h3>
+<p>Neutralité ou insatisfaction · <output></output></p>
+<p id="why"></p>
+<p>Cette estimation est calculée à partir des caractéristiques du vol et des évaluations des services.</p>
+<div class="actions"><button type="button" id="edit">Modifier les informations</button><button type="reset" class="primary">Nouvelle prédiction</button></div>
+</section>
+<p role="alert"></p>
+</form>
+</main>
+<footer>SkyPredict &nbsp; · &nbsp; Estimation après vol &nbsp; · &nbsp; Projet universitaire</footer>
+<script type="application/json" id="profiles">{{ profils|tojson }}</script>
+</body></html>

@@ -1,0 +1,29 @@
+[
+  {
+    "gender":"Male",
+    "customer_type":"Loyal Customer",
+    "type_of_travel":"Business travel",
+    "class":"Eco",
+    "age":43,
+    "flight_distance":321,
+    "departure_delay_in_minutes":0,
+    "arrival_delay_in_minutes":0.0,
+    "inflight_wifi_service":5,
+    "departure_arrival_time_convenient":5,
+    "ease_of_online_booking":5,
+    "gate_location":5,
+    "food_and_drink":5,
+    "online_boarding":5,
+    "seat_comfort":5,
+    "inflight_entertainment":5,
+    "on_board_service":5,
+    "leg_room_service":5,
+    "baggage_handling":5,
+    "checkin_service":5,
+    "inflight_service":5,
+    "cleanliness":5,
+    "satisfied":0.9999023335,
+    "neutral_or_dissatisfied":0.0000976665,
+    "label":"Satisfait"
+  }
+]

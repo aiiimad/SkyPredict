@@ -1,0 +1,6 @@
+gender,customer_type,type_of_travel,class,age,flight_distance,departure_delay_in_minutes,arrival_delay_in_minutes,inflight_wifi_service,departure_arrival_time_convenient,ease_of_online_booking,gate_location,food_and_drink,online_boarding,seat_comfort,inflight_entertainment,on_board_service,leg_room_service,baggage_handling,checkin_service,inflight_service,cleanliness,satisfied,neutral_or_dissatisfied,label
+Female,Loyal Customer,Business travel,Business,45,3732,17,0.0,5,5,5,5,5,5,5,5,5,5,5,3,5,4,0.9999734223556637,2.657764433633414e-05,Satisfait
+Male,Loyal Customer,Business travel,Eco,50,308,18,12.0,2,1,1,1,2,2,2,2,3,2,2,2,3,2,0.04363408300332146,0.9563659169966785,Neutre ou insatisfait
+Male,Loyal Customer,Business travel,Eco,10,868,315,307.0,2,4,4,4,2,3,2,3,1,4,3,2,2,2,0.0007901617654629758,0.999209838234537,Neutre ou insatisfait
+Female,Loyal Customer,Business travel,Business,25,562,11,9.0,2,5,5,5,2,2,2,2,2,5,3,1,4,2,0.00021380467738988876,0.9997861953226101,Neutre ou insatisfait
+Male,Loyal Customer,Business travel,Eco,43,321,0,0.0,3,2,2,2,3,3,3,3,2,2,1,2,3,3,0.49836339070865954,0.5016366092913405,Neutre ou insatisfait

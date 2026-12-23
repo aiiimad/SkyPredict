@@ -1,0 +1,2 @@
+gender,customer_type,type_of_travel,class,age,flight_distance,departure_delay_in_minutes,arrival_delay_in_minutes,inflight_wifi_service,departure_arrival_time_convenient,ease_of_online_booking,gate_location,food_and_drink,online_boarding,seat_comfort,inflight_entertainment,on_board_service,leg_room_service,baggage_handling,checkin_service,inflight_service,cleanliness,satisfied,neutral_or_dissatisfied,label
+Male,Loyal Customer,Business travel,Eco,43,321,0,0.0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,0.9999023335365734,9.766646342657115e-05,Satisfait

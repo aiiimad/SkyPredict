@@ -1,0 +1,110 @@
+[
+  {
+    "feature":"Qualit\u00e9 du Wi-Fi \u00e0 bord",
+    "importance":2.1955177744
+  },
+  {
+    "feature":"Motif du voyage \u00b7 Voyage professionnel",
+    "importance":1.8681430143
+  },
+  {
+    "feature":"Embarquement en ligne",
+    "importance":1.3213898946
+  },
+  {
+    "feature":"Type de client \u00b7 Client fid\u00e8le",
+    "importance":0.8053097654
+  },
+  {
+    "feature":"Classe de voyage \u00b7 Classe affaires",
+    "importance":0.5055613998
+  },
+  {
+    "feature":"Motif du voyage \u00b7 Voyage personnel",
+    "importance":0.446628507
+  },
+  {
+    "feature":"Confort du si\u00e8ge",
+    "importance":0.3389028926
+  },
+  {
+    "feature":"Gestion des bagages",
+    "importance":0.3245702403
+  },
+  {
+    "feature":"Service d'enregistrement",
+    "importance":0.3092369853
+  },
+  {
+    "feature":"\u00c2ge",
+    "importance":0.2961953039
+  },
+  {
+    "feature":"Service pendant le vol",
+    "importance":0.2816029762
+  },
+  {
+    "feature":"Emplacement de la porte d'embarquement",
+    "importance":0.2758781667
+  },
+  {
+    "feature":"Retard \u00e0 l'arriv\u00e9e (minutes)",
+    "importance":0.2707494922
+  },
+  {
+    "feature":"Divertissement \u00e0 bord",
+    "importance":0.2413846322
+  },
+  {
+    "feature":"Type de client \u00b7 Client non fid\u00e8le",
+    "importance":0.1953630161
+  },
+  {
+    "feature":"Ad\u00e9quation des horaires de d\u00e9part et d'arriv\u00e9e",
+    "importance":0.1871067276
+  },
+  {
+    "feature":"Espace pour les jambes",
+    "importance":0.1843095424
+  },
+  {
+    "feature":"Propret\u00e9",
+    "importance":0.1825897685
+  },
+  {
+    "feature":"Facilit\u00e9 de r\u00e9servation en ligne",
+    "importance":0.1703942782
+  },
+  {
+    "feature":"Service \u00e0 bord",
+    "importance":0.1598798885
+  },
+  {
+    "feature":"Distance du vol",
+    "importance":0.1461062583
+  },
+  {
+    "feature":"Restauration et boissons",
+    "importance":0.0619964045
+  },
+  {
+    "feature":"Retard au d\u00e9part (minutes)",
+    "importance":0.0453201447
+  },
+  {
+    "feature":"Classe de voyage \u00b7 Classe \u00e9conomique",
+    "importance":0.0432255114
+  },
+  {
+    "feature":"Sexe \u00b7 Femme",
+    "importance":0.0144003938
+  },
+  {
+    "feature":"Classe de voyage \u00b7 Classe \u00e9conomique sup\u00e9rieure",
+    "importance":0.0116949502
+  },
+  {
+    "feature":"Sexe \u00b7 Homme",
+    "importance":0.0034428944
+  }
+]
