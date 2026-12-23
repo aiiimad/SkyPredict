@@ -23,7 +23,7 @@ def verifier(page, largeur, exemple):
     page.click('button.primary')
     page.wait_for_selector('.notes')
     largeur_ok()
-    assert len(page.locator('.notes').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ')"))==(1 if largeur<701 else 2)
+    assert page.locator('.seats').evaluate_all("r=>r.every(s=>new Set([...s.children].map(e=>e.offsetTop)).size===1)")
     page.click('#back')
     age = page.input_value('[name=age]')
     page.click('button.primary')
@@ -57,6 +57,8 @@ def historique(page):
     page.check('[name=inflight_wifi_service][value="0"]')
     page.click('#send')
     page.wait_for_selector('#warning')
+    assert page.evaluate('scrollY')==0  # le résultat s'affiche depuis le haut
+    page.wait_for_function("+getComputedStyle(document.querySelector('.cabin')).getPropertyValue('--open')>.9")
     page.go_back()
     page.wait_for_selector('.notes')
     page.go_forward()
@@ -75,7 +77,7 @@ def historique(page):
     page.click('[type=reset]')
     page.go_back()
     page.wait_for_timeout(200)
-    assert titre().startswith('Informations')
+    assert titre().startswith('Le passager')
 
 
 def attente(page):

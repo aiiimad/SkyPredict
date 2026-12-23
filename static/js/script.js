@@ -22,7 +22,11 @@ function show(index,record = true) {
     else steps[i].removeAttribute("aria-current");
   });
   sections[index].querySelector("h2").focus({preventScroll:true});
-  $("main").scrollIntoView({block:"start"});
+  document.body.dataset.step = step;
+  $("#legend").hidden = step !== 2;
+  if (step !== 2) $(".cabin").style.setProperty("--open",1);
+  if (step === 2) scrollTo(0,0);
+  else $("main").scrollIntoView({block:"start"});
 }
 
 function highlight(selected) {
@@ -74,22 +78,23 @@ function factors(list) {
     const row = document.createElement("div");
     const name = document.createElement("dt");
     const effect = document.createElement("dd");
-    const bar = document.createElement("span");
-    name.textContent = f.variable + " · " + f.valeur;
-    effect.textContent = f.effet > 0 ? "↑ augmente" : "↓ réduit";
+    const text = document.createElement("span");
+    const bar = document.createElement("i");
+    name.textContent = f.variable + " : " + f.valeur;
+    text.textContent = f.effet > 0 ? "augmente" : "réduit";
+    text.className = "sr";
     row.className = f.effet > 0 ? "up" : "down";
     bar.style.width = 100*Math.abs(f.effet)/max + "%";
-    bar.setAttribute("aria-hidden","true");
-    row.append(name,effect,bar);
+    effect.append(text,bar);
+    row.append(name,effect);
     return row;
   }));
 }
 
 function result(data) {
   const p = data.satisfaction;
-  $("#result").classList.toggle("negative",data.classe === 0);
   $("#result h2").textContent = data.resultat;
-  $(".meter strong").textContent = percent(p);
+  $(".score strong").textContent = percent(p);
   $("output").textContent = percent(data.neutralite_ou_insatisfaction);
   $("#why").textContent = Math.abs(p-.5)<.05
     ? "La probabilité est proche du seuil de 50 %. La décision est incertaine."
@@ -98,10 +103,11 @@ function result(data) {
   $("#warning").textContent = data.alerte || "";
   factors(data.facteurs);
   fresh = true;
-  $("#arc").style.strokeDashoffset = 100;
+  $(".cabin").classList.add("closed");
   show(2);
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    $("#arc").style.strokeDashoffset = 100*(1-p);
+    $(".cabin").classList.remove("closed");
+    $(".cabin").style.setProperty("--open",p);
   }));
 }
 
@@ -111,7 +117,7 @@ form.onsubmit = async event => {
   if (!step) return show(1);
   const fields = {};
   for (const [key,value] of new FormData(form)) {
-    fields[key] = form.elements.namedItem(key).tagName === "SELECT" || key === "gender" ? value : Number(value);
+    fields[key] = Number.isNaN(Number(value)) ? value : Number(value);
   }
   const request = pending = new AbortController();
   form.inert = true;
